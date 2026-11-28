@@ -1,0 +1,1 @@
+Atualização Studio Pio: preserve a estrutura de pastas. Para atualizar apenas o estúdio, publique studio-pio/index.html e studio-pio/assets/. O vídeo da capa está otimizado e sem áudio. As cenas Three.js e fontes externas precisam de internet; os áudios de portfólio e a galeria ainda aguardam materiais reais.
