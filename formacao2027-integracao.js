@@ -1,8 +1,8 @@
 /* Instituto Pio — integração isolada da Formação 2027. */
 (() => {
   'use strict';
-  const url = '/forma%C3%A7%C3%A3o2027/';
-  const image = url + 'assets/imagens/capa-semana-de-formacao.jpg';
+  const url = '/curso2027/';
+  const image = '/forma%C3%A7%C3%A3o2027/assets/imagens/capa-semana-de-formacao.jpg';
   const title = 'Formação 2027';
   const description = 'Missão Chagas & Rosas — Técnica Vocal e Teoria Musical no Canto Litúrgico. Cinco dias de formação presencial.';
   function addMenu() {
