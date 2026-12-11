@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Missão Chagas &amp; Rosas 2027 — Inscrições</title>
 <meta name="description" content="Semana de formação presencial em técnica vocal, teoria musical e canto litúrgico — Instituto Padre Pio · Missão Chagas &amp; Rosas.">
 <meta property="og:title" content="Missão Chagas &amp; Rosas 2027 — Inscrições">
@@ -42,6 +42,72 @@ details[open] .chev{transform:rotate(90deg)}
 .ppbtn:hover,.ppbtn:focus-visible{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 10px 24px rgba(114,0,20,.22)}
 .ppbtn:focus-visible,.pp button:focus-visible{outline:3px solid #720014;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.pp[open],.pp::backdrop{animation:none}.ppbtn{transition:none}}
+
+/* Formação 2027 — responsividade mobile, sem alterar o conteúdo */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:150px; }
+#app img,#app video{max-width:100%}
+.mobile-cta{display:none}
+@media(max-width:900px){
+ #app,#app * ,#app *::before,#app *::after{box-sizing:border-box}
+ #app section[id]{scroll-margin-top:12px}
+ #app header{ -webkit-backdrop-filter:blur(12px); }
+ #app header>div:first-child>div{padding:8px 14px!important;justify-content:center!important;text-align:center;gap:4px!important}
+ #app header>div:first-child>div>div{justify-content:center;min-width:0}
+ #app header>div:first-child span{white-space:normal!important}
+ #app header>div:nth-child(2){padding:10px 14px!important;gap:8px!important}
+ #app header nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:16px!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ #app header nav a{flex:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+ #app header>div:nth-child(2)>a:first-child{min-width:0}
+ #app header>div:nth-child(2)>a:last-child{padding:0 12px!important;min-height:44px!important}
+ #app section{padding:48px 16px!important}
+ #app #topo{padding:28px 16px!important}
+ #app section>div{min-width:0;max-width:100%}
+ #app section h1{font-size:clamp(26px,6.5vw,40px)!important;overflow-wrap:break-word}
+ #app section h2{font-size:clamp(26px,6vw,38px)!important;overflow-wrap:break-word}
+ #app #sobre img{object-fit:contain!important;aspect-ratio:auto!important;height:auto;border-radius:18px!important}
+ #app #sobre>div{gap:26px!important}
+ #app #sobre>div>div:first-child>span{position:static!important;display:inline-block;margin-top:12px}
+ #app #aprender [role=tabpanel]{border:1px solid #E6E6E6!important;padding:20px!important;min-height:0!important}
+ #app #aprender [role=tab]{border:1px solid #E6E6E6!important;margin:0!important;min-height:48px!important}
+ #app #investimento>div>div:first-child{margin-bottom:36px!important}
+ #app #investimento>div>div:nth-child(2)>div{padding:40px 20px 24px!important;max-width:100%}
+ #app #inscricao>div{padding:20px!important;gap:24px!important}
+ #app #inscricao>div>div{min-width:0;max-width:100%}
+ #app #inscricao>div>div:nth-child(2){padding:20px!important}
+ #app form,#app fieldset,#app form label{min-width:0;max-width:100%}
+ #app form input:not([type=radio]):not([type=checkbox]),#app form select,#app form textarea{font-size:16px!important;min-width:0;max-width:100%;width:100%;min-height:48px}
+ #app form input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+ #app form input[type=radio],#app form input[type=checkbox]{flex-shrink:0;width:20px;height:20px;accent-color:#720014}
+ #app form button,#app .pulse{min-height:48px;max-width:100%;white-space:normal;text-align:center}
+ #app .pp{height:calc(100vh - 24px)!important;max-height:calc(100vh - 24px)!important;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;width:min(690px,calc(100% - 24px))!important;margin:auto}
+ #app .ppbody{padding:56px 20px 12px!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #app .pp h2{font-size:clamp(24px,6vw,36px)!important}
+ #app .pp>div:last-child{padding:12px 18px 18px!important}
+ #app .ppbtn{min-height:52px!important;font-size:19px!important}
+ #app footer{padding:36px 16px 100px!important;overflow-wrap:anywhere}
+ #app .ring{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;width:50px!important;height:50px!important;animation:none}
+ #app .mobile-cta{display:flex;position:fixed;z-index:59;bottom:0;left:0;right:0;align-items:center;padding:10px 74px calc(10px + env(safe-area-inset-bottom,0px)) 12px;background:#4A1120;box-shadow:0 -4px 20px #0002}
+ #app .mobile-cta a{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border-radius:10px;background:#E8B84F;color:#14060A;font-weight:800;text-decoration:none;text-align:center}
+ #app:has(form :focus) .mobile-cta{visibility:hidden}
+ #app:has(form :focus) .ring{visibility:hidden}
+ #app form :focus{scroll-margin-bottom:100px}
+}
+@media(max-width:600px){
+ html{scroll-padding-top:12px}
+ #app header{position:relative!important}
+ #app header>div:nth-child(2)>a:first-child img{width:40px!important;height:40px!important;flex-shrink:0}
+ #app header>div:nth-child(2)>a:first-child span{font-size:13px!important}
+ #app section .lift{min-width:0;max-width:100%}
+ #app #aprender [role=tablist],#app #aprender [role=tabpanel]{flex:1 1 100%!important;min-width:0}
+ #app #inscricao>div{padding:14px!important}
+ #app #inscricao>div>div{flex:1 1 100%!important}
+ #app #inscricao>div>div:nth-child(2){padding:16px!important}
+ #app form>div>label,#app fieldset>label{flex:1 1 100%!important}
+ #app #depoimentos figure{flex:1 1 100%!important;max-width:320px!important}
+ #app #depoimentos video{object-fit:contain!important}
+ #app #professores .lift>div{padding:22px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse,.ring,.lift{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -344,6 +410,7 @@ details[open] .chev{transform:rotate(90deg)}
 <p style="margin: 18px 0 0; text-align: center; font-size: 15px; line-height: 1.5; color: #321719">Preço especial de lançamento até <strong style="color: #720014; font-weight: 600">31/12/2026</strong>.</p>
 </div>
 </dialog>
+<div class="mobile-cta"><a href="#inscricao">Garanta sua vaga</a></div>
 <a class="ring" href="https://wa.me/5512981260142" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 60px; height: 60px; border-radius: 999px; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg></a>
 </div>
 </template>
