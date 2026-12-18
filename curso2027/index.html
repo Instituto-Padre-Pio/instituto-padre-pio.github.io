@@ -519,9 +519,32 @@ html.inscricao-aberta{overflow:hidden}
     <div class="inscricao-honeypot" aria-hidden="true"><label>Deixe em branco<input name="site" tabindex="-1" autocomplete="off"></label></div>
     <p id="inscricao-aviso" class="inscricao-aviso" role="status" hidden></p>
     <button type="submit" id="inscricao-continuar" class="inscricao-confirmar">Prosseguir para pagamento</button>
-    <p id="inscricao-rodape" class="inscricao-seguro">Você será direcionado ao Nubank após o registro. A vaga será confirmada somente após a identificação do Pix.</p>
+    <p id="inscricao-rodape" class="inscricao-seguro">O pagamento será aberto em outra aba. Pague pelo QR Code, Pix Copia e Cola ou chave Pix e volte a esta página para enviar o comprovante.</p>
   </form>
 </dialog>
+<dialog id="inscricao-acompanhamento" class="inscricao-dialog" aria-labelledby="acompanhar-titulo">
+  <div class="inscricao-header">
+    <button type="button" class="inscricao-fechar" id="acompanhar-fechar" aria-label="Fechar">×</button>
+    <p class="inscricao-kicker">Semana de Formação 2027</p>
+    <h2 id="acompanhar-titulo">Finalização da inscrição</h2>
+  </div>
+  <div class="inscricao-form" id="acompanhar-pendente">
+    <p style="font-size:19px;font-weight:800;margin:0;color:#7A2335">Realize o pagamento e envie o comprovante</p><p style="font-size:16px;font-weight:700;margin:0">R$ 130,00 • Pix à vista</p>
+    <p style="margin:0;line-height:1.6">Na página do Nubank, você pode escanear o QR Code, copiar o código Pix ou utilizar a chave Pix. Depois de pagar no aplicativo do seu banco, volte a esta aba e envie seu comprovante.</p><a id="acompanhar-pagar" target="_blank" rel="noopener noreferrer" class="inscricao-confirmar" style="background:#7A2335;color:#fff;text-decoration:none;display:flex;justify-content:center;text-align:center;align-items:center">Abrir pagamento via Pix</a>
+    <a id="acompanhar-comprovante" target="_blank" rel="noopener noreferrer" class="inscricao-confirmar" style="background:#128C7E;color:white;text-decoration:none;display:flex;justify-content:center;text-align:center;align-items:center">Enviar comprovante pelo WhatsApp</a>
+    <p id="acompanhar-status" role="status" style="margin:0;padding:10px 14px;border-radius:10px;background:#FFF0D9;color:#895419;font-weight:700;font-size:14px">Aguardando confirmação do pagamento</p>
+    <p style="margin:0;font-size:13px;line-height:1.5;color:#6A4E3E">A equipe verificará o recebimento no Nubank e enviará o link do grupo pelo WhatsApp (12) 98160-7508. O pagamento não é confirmado automaticamente.</p>
+    <button type="button" id="acompanhar-consultar" class="inscricao-confirmar" style="background:#7A2335;color:#fff">Consultar confirmação</button>
+    <p id="acompanhar-ref" style="font-size:11px;color:#6A4E3E;margin:0;text-align:center"></p>
+  </div>
+  <div class="inscricao-form" id="acompanhar-confirmado" hidden>
+    <div style="text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#167447;color:#fff;font-size:28px">✓</span><p style="margin:12px 0 0;line-height:1.6">Seja bem-vindo à Semana de Formação em Canto Coral e Liturgia 2027.</p></div>
+    <p style="margin:0">Sua vaga foi confirmada. A equipe enviará o link do grupo exclusivo diretamente pelo WhatsApp.</p>
+    <p style="font-size:13px;color:#6A4E3E;margin:0;text-align:center">Caso ainda não tenha recebido o convite, aguarde o retorno da equipe pelo WhatsApp.</p>
+  </div>
+  <div style="padding:0 24px 20px;text-align:center"><button id="acompanhar-nova" type="button" style="font:inherit;background:none;border:0;color:#7A2335;text-decoration:underline;cursor:pointer;font-size:12px">Fazer outra inscrição</button></div>
+</dialog>
+<style>#inscricao-acompanhamento [hidden]{display:none!important}#inscricao-acompanhamento .inscricao-confirmar{padding:12px 16px;min-height:46px;border-radius:10px}#inscricao-acompanhamento .inscricao-form{gap:14px}</style>
 
 <script>
 /* ═══ CONFIGURAÇÃO ═══
@@ -529,6 +552,7 @@ html.inscricao-aberta{overflow:hidden}
    Enquanto estiver vazia, o formulário avisa que as pré-inscrições ainda não estão conectadas. */
 window.CONFIG_PAGINA = {
   formEndpoint: 'https://script.google.com/macros/s/AKfycbwmSLMdoogYRJW8YjSc2pYxaSchmhXEmvwXgx_1NhxD81So4KP94euGv_l229N3mFBYDw/exec',
+  comprovanteWhatsapp: '5512981607508',
   checkoutLinks: { unico: { pix: 'https://nubank.com.br/cobrar/4gxrt/6b25b153-067f-4c05-b5a8-9fc199182268' } }
 };
 </script>
@@ -808,24 +832,63 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
 (function(){
   'use strict';
   const dialog=document.getElementById('inscricao'),form=document.getElementById('inscricao-form'),btn=document.getElementById('inscricao-continuar'),aviso=document.getElementById('inscricao-aviso');
-  const config=window.CONFIG_PAGINA||{};
-  let key='',lastTrigger=null,busy=false;
+  const acompanhamento=document.getElementById('inscricao-acompanhamento'),pendente=document.getElementById('acompanhar-pendente'),confirmado=document.getElementById('acompanhar-confirmado'),titulo=document.getElementById('acompanhar-titulo'),status=document.getElementById('acompanhar-status'),consultar=document.getElementById('acompanhar-consultar'),comprovante=document.getElementById('acompanhar-comprovante'),pagar=document.getElementById('acompanhar-pagar');
+  const config=window.CONFIG_PAGINA||{},STORAGE='pio-inscricao-2027-chave';
+  let key='',active='',lastTrigger=null,busy=false,checking=false,poll=null;
+  const validKey=k=>typeof k==='string'&&(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(k)||/^[a-f0-9]{64}$/i.test(k));
+  try{const saved=sessionStorage.getItem(STORAGE);if(validKey(saved))active=saved;}catch(e){}
   function price(){return {lot:'unico',pix:130};}
   function money(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
-  function payment(){return form.elements.pagamento.value;}
-  function linkFor(p,method){const raw=(config.checkoutLinks||{})[p.lot]?.[method];try{const url=new URL(raw);return url.protocol==='https:'?url.href:'';}catch(e){return '';}}
-  function endpoint(){try{const url=new URL(config.formEndpoint);return url.protocol==='https:'?url.href:'';}catch(e){return '';}}
-  function refresh(){
-    const p=price(), method=payment(), total=p[method];
-    document.getElementById('inscricao-total').textContent=money(total)+' à vista';
-    if(!busy)btn.textContent='Prosseguir para pagamento via Pix';
+  function linkFor(){try{const u=new URL(config.checkoutLinks?.unico?.pix);return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+  function endpoint(){try{const u=new URL(config.formEndpoint);return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+  function refresh(){document.getElementById('inscricao-total').textContent=money(price().pix)+' à vista';if(!busy)btn.textContent='Prosseguir para pagamento via Pix';}
+  function makeKey(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(32));return Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');}
+  function save(k){active=k;try{sessionStorage.setItem(STORAGE,k);}catch(e){}}
+  function forget(){active='';key='';try{sessionStorage.removeItem(STORAGE);}catch(e){}}
+  function stop(){if(poll){clearInterval(poll);poll=null;}}
+  function hideGroup(){confirmado.hidden=true;pendente.hidden=false;titulo.textContent='Finalização da inscrição';}
+  function showPending(k){
+    hideGroup();status.textContent='Aguardando confirmação do pagamento';
+    const ref=k.slice(-8).toUpperCase();
+    document.getElementById('acompanhar-ref').textContent='Referência da inscrição: '+ref;
+    comprovante.href='https://wa.me/'+config.comprovanteWhatsapp+'?text='+encodeURIComponent('Olá! Quero enviar o comprovante do Pix de R$ 130,00 da Semana de Formação 2027. Referência da inscrição: '+ref+'.');
+    pagar.href=linkFor();
+    if(dialog.open)dialog.close();
+    if(!acompanhamento.open)acompanhamento.showModal();
+    document.documentElement.classList.add('inscricao-aberta');
+    stop();checkStatus();poll=setInterval(checkStatus,15000);
   }
-  function open(trigger){if(dialog.open)return;lastTrigger=trigger;refresh();dialog.showModal();document.documentElement.classList.add('inscricao-aberta');}
+  async function post(data){
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+    try{const response=await fetch(endpoint(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctrl.signal});const result=await response.json();return result;}
+    finally{clearTimeout(timer);}
+  }
+  async function checkStatus(){
+    if(!active||!endpoint()||checking||!acompanhamento.open)return;
+    checking=true;consultar.disabled=true;const requested=active;
+    try{
+      const result=await post({acao:'consultar',chave:requested});
+      if(requested!==active||!acompanhamento.open)return;
+      if(!result.ok){status.textContent='Não foi possível consultar agora. A equipe confirmará pelo WhatsApp.';return;}
+      if(result.status==='Confirmado'){
+        pendente.hidden=true;confirmado.hidden=false;titulo.textContent='Inscrição confirmada!';stop();
+      }else if(result.status==='Cancelado'){
+        status.textContent='Inscrição cancelada. Entre em contato com a equipe.';stop();comprovante.removeAttribute('href');pagar.removeAttribute('href');
+      }else{status.textContent='Aguardando confirmação do pagamento';}
+    }catch(e){if(requested===active)status.textContent='Consulta indisponível no momento. Tente novamente.';}
+    finally{checking=false;consultar.disabled=false;}
+  }
+  function open(trigger){if(dialog.open||acompanhamento.open)return;lastTrigger=trigger;if(active){showPending(active);return;}refresh();dialog.showModal();document.documentElement.classList.add('inscricao-aberta');}
   document.addEventListener('click',function(e){const a=e.target.closest('a[href="#inscricao"]');if(!a)return;e.preventDefault();const old=a.closest('dialog');if(old&&old.open)old.close();open(a);});
   dialog.querySelector('.inscricao-fechar').addEventListener('click',()=>{if(!busy)dialog.close();});
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
-  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('inscricao-aberta');if(lastTrigger?.isConnected&&!lastTrigger.closest('dialog'))lastTrigger.focus();});
+  dialog.addEventListener('close',()=>{if(!acompanhamento.open)document.documentElement.classList.remove('inscricao-aberta');if(lastTrigger?.isConnected&&!lastTrigger.closest('dialog')&&!acompanhamento.open)lastTrigger.focus();});
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if((e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)&&!busy)dialog.close();}});
+  document.getElementById('acompanhar-fechar').addEventListener('click',()=>acompanhamento.close());
+  acompanhamento.addEventListener('close',()=>{stop();hideGroup();document.documentElement.classList.remove('inscricao-aberta');if(lastTrigger?.isConnected&&!lastTrigger.closest('dialog'))lastTrigger.focus();});
+  consultar.addEventListener('click',checkStatus);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStatus();});
+  document.getElementById('acompanhar-nova').addEventListener('click',()=>{if(confirm('A inscrição anterior continuará registrada e a confirmação será enviada pela equipe pelo WhatsApp. Deseja iniciar outra inscrição?')){forget();acompanhamento.close();form.reset();open(lastTrigger);}});
   form.addEventListener('change',refresh);
   form.elements.whatsapp.addEventListener('input',()=>form.elements.whatsapp.setCustomValidity(''));
   function warn(msg){aviso.textContent=msg;aviso.hidden=false;}
@@ -834,22 +897,22 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
     const phone=form.elements.whatsapp.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
     if(!/^\d{10,11}$/.test(phone)){form.elements.whatsapp.setCustomValidity('Informe seu WhatsApp com DDD.');form.reportValidity();return;}
     const name=form.elements.nome.value.trim();if(name.length<2){warn('Informe seu nome completo.');return;}
-    const p=price(),method=payment(), checkout=linkFor(p,method), ep=endpoint();
-    if(form.elements.site.value)return;
-    if(!key)key=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    const data={chave:key,nome:name,email:form.elements.email.value.trim(),whatsapp:phone,pagamento:method,lote:p.lot,consentimento:form.elements.consentimento.checked,site:''};
-    aviso.hidden=true;
-    if(!ep||!checkout){warn('Inscrições temporariamente indisponíveis. Entre em contato pelo WhatsApp.');return;}
-    busy=true;btn.disabled=true;btn.textContent='Registrando inscrição…';
-    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+    const checkout=linkFor();if(form.elements.site.value)return;
+    if(!endpoint()||!checkout){warn('Inscrições temporariamente indisponíveis. Entre em contato pelo WhatsApp.');return;}
+    try{if(!key)key=makeKey();}catch(e){warn('Abra a página em um navegador seguro para continuar.');return;}
+    const data={chave:key,nome:name,email:form.elements.email.value.trim(),whatsapp:phone,pagamento:'pix',lote:'unico',consentimento:form.elements.consentimento.checked,site:''};
+    aviso.hidden=true;busy=true;btn.disabled=true;btn.textContent='Registrando inscrição…';
+    // Reserve a separate tab during the direct click. If blocked, the confirmation modal provides a payment link.
+    let checkoutTab=null;try{checkoutTab=window.open('about:blank','_blank');if(checkoutTab)checkoutTab.opener=null;}catch(e){}
     try{
-      const response=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctrl.signal});
-      const result=await response.json();if(!result.ok)throw new Error(result.mensagem||'Não foi possível registrar a inscrição.');
-      window.location.assign(checkout);return;
-    }catch(err){warn('Não foi possível registrar sua inscrição agora. Tente novamente ou solicite atendimento pelo WhatsApp.');}
-    finally{clearTimeout(timer);busy=false;btn.disabled=false;refresh();}
+      const result=await post(data);if(!result.ok)throw new Error(result.mensagem||'Não foi possível registrar a inscrição.');
+      save(key);showPending(key);
+      if(checkoutTab&&!checkoutTab.closed){try{checkoutTab.location.replace(checkout);}catch(e){try{checkoutTab.close();}catch(_){}}}
+    }catch(err){if(checkoutTab&&!checkoutTab.closed)checkoutTab.close();warn('Não foi possível registrar sua inscrição agora. Tente novamente ou solicite atendimento pelo WhatsApp.');}
+    finally{busy=false;btn.disabled=false;refresh();}
   });
   refresh();
+  if(active)showPending(active);
 })();
 </script>
 
