@@ -184,6 +184,39 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 .local-route:focus-visible{outline:2px solid #8a652e;outline-offset:4px}
 @media(max-width:800px){.formato-inner,.local-inner{grid-template-columns:minmax(0,1fr);gap:36px}.formato-foto{margin:12px 0 0 12px}.formato-foto:before{inset:-12px 14px 16px -12px}.local-detalhes{padding:22px 0 0;border-left:0;border-top:1px solid #c6aa79;grid-template-columns:32px minmax(0,1fr);gap:14px}.local-pin{width:30px;height:30px}.local-heading h2 br{display:none}}
 
+
+/* Inscrição compacta e responsiva */
+.beneficios-pacote{list-style:none;display:grid;gap:12px;padding:0;margin:0;font-size:15px;line-height:1.45}
+.beneficios-pacote li{display:flex;align-items:flex-start;gap:11px}.beneficios-pacote svg{flex:none;margin-top:2px}
+.inscricao-dialog{font-family:Inter,system-ui,sans-serif;color:#2b1a14;background:#fff;border:0;border-radius:20px;padding:0;width:min(500px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);box-shadow:0 25px 85px #25091355;overflow:auto}
+.inscricao-dialog::backdrop{background:#250913ab;backdrop-filter:blur(3px)}
+.inscricao-dialog[open]{animation:ppIn .25s ease}
+.inscricao-header{position:relative;padding:24px 28px 19px;background:#faf4e9;border-bottom:1px solid #e8d7bb}
+.inscricao-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#8e672e;font-weight:800;margin:0 0 8px}
+.inscricao-header h2{font-size:29px;line-height:1.15;color:#591626;margin:0 35px 5px 0;letter-spacing:-.035em}
+.inscricao-sub{font-size:13px;color:#655248;margin:0}
+.inscricao-fechar{position:absolute;right:14px;top:13px;border:0;background:transparent;color:#591626;font-size:30px;width:44px;height:44px;cursor:pointer}
+.inscricao-form{padding:20px 28px 24px;display:grid;gap:12px}
+.inscricao-form>label:not(.inscricao-consent){display:grid;gap:6px;font-size:13px;font-weight:700}
+.inscricao-form>label>input:not([type=checkbox]){box-sizing:border-box;width:100%;height:44px;border:1px solid #dbccb8;border-radius:8px;padding:0 12px;font-size:16px;color:#2b1a14;background:#fff}
+.inscricao-form input:focus-visible,.inscricao-confirmar:focus-visible,.inscricao-fechar:focus-visible{outline:2px solid #8e672e;outline-offset:2px}
+.inscricao-metodos{min-width:0;border:0;padding:0;margin:3px 0 0;display:grid;gap:7px}
+.inscricao-metodos legend{font-size:13px;font-weight:800;margin-bottom:9px}
+.inscricao-metodo{display:flex;align-items:center;gap:10px;border:1px solid #e4d5c0;border-radius:9px;padding:10px 11px;cursor:pointer;font-size:13px;min-height:40px}
+.inscricao-metodo:has(input:checked){border-color:#7a2335;background:#fff8ee}
+.inscricao-metodo input,.inscricao-consent input{accent-color:#7a2335;flex:none;width:17px;height:17px;margin:0}
+.inscricao-metodo span{display:grid;gap:4px;flex:1}.inscricao-metodo small{font-size:11px;color:#6a5446}.inscricao-metodo>strong{color:#591626;text-align:right}
+.inscricao-total{display:flex;gap:12px;justify-content:space-between;align-items:center;background:#f6efe3;padding:11px 13px;border-radius:8px;font-size:13px;color:#591626}
+.inscricao-consent{display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.5;color:#544238}
+.inscricao-confirmar{min-height:49px;border:none;border-radius:9px;background:#e8b84f;color:#40131c;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer;padding:10px}
+.inscricao-confirmar:disabled{opacity:.6;cursor:wait}
+.inscricao-seguro{text-align:center;font-size:11px;line-height:1.4;margin:0;color:#66554a}
+.inscricao-aviso{margin:0;color:#721d2c;font-size:12px;line-height:1.5;padding:10px;background:#fff4e9;border-radius:8px}
+.inscricao-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+html.inscricao-aberta{overflow:hidden}
+@media(max-width:520px){.inscricao-header{padding:20px 18px 16px}.inscricao-form{padding:16px 18px 20px}.inscricao-header h2{font-size:26px}.inscricao-metodo{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.inscricao-dialog[open]{animation:none}}
+
 </style>
 </head>
 <body>
@@ -257,7 +290,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
       <p class="formato-lead">Uma metodologia que conecta orientação, prática e acompanhamento.</p>
       <ul class="formato-lista">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-1a6 6 0 0 1 12 0v1"></path><circle cx="9" cy="7" r="3"></circle><path d="M16 3.5a3 3 0 0 1 0 7M21 21v-1a5 5 0 0 0-3-4.6"></path></svg><div><h3>Aulas presenciais</h3><p>Orientação teórica e exercícios práticos.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"></path></svg><div><h3>Material de apoio</h3><p>Partituras e conteúdos para estudo. Veja as condições da apostila no investimento.</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"></path></svg><div><h3>Material de apoio</h3><p>Partituras e apostila didática impressa incluída na formação.</p></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><div><h3>Ensaios orientados</h3><p>Trabalho por naipes e com o coro completo.</p></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg><div><h3>Acompanhamento</h3><p>Grupo exclusivo no WhatsApp para dúvidas e orientações.</p></div></li>
       </ul>
@@ -378,66 +411,12 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 <span style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); background: #E8B84F; color: #14060A; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; padding: 10px 22px; white-space: nowrap; box-shadow: 0 8px 24px rgba(232,184,79,.45)">Vagas limitadas</span><div><p style="margin: 0; font-size: 28px; font-weight: 800; color: #111111; letter-spacing: -0.02em">Formação Completa</p></div>
 <p style="margin: -10px 0 0; font-size: 14px; color: #6A4E3E">Curso completo + apostila impressa</p>
 <div><p style="margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: #7A2335"><span style="font-size: 22px; font-weight: 800">12x de</span><span style="font-size: clamp(36px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.03em">R$ {{pParc}}</span></p><p style="margin: 6px 0 0; font-size: 14px; color: #2B1A14">Valor total a prazo: R$ {{pTotal}}</p><p style="margin: 2px 0 0; font-size: 14px; color: #2B1A14">ou <strong style="color: #7A2335">R$ {{pVista}}</strong> à vista.</p></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.45; color: #2B1A14; flex-grow: 1"><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>5 dias de formação presencial</span></li><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>Aulas de técnica vocal, coral, liturgia e regência</span></li><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>Apostila impressa inclusa</span></li><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>Material didático e partituras</span></li><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>Grupo de suporte no WhatsApp</span></li><li style="display: flex; gap: 10px; align-items: flex-start; "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>Certificado de participação</span></li></ul>
-<a class="pulse" href="https://wa.me/5512981260142?text=Ol%C3%A1!%20Quero%20garantir%20minha%20vaga%20na%20Semana%20de%20Forma%C3%A7%C3%A3o%20em%20Canto%20Coral%20e%20Liturgia%202027." target="_blank" rel="noopener" aria-label="Garantir minha vaga pelo WhatsApp (abre em nova aba)" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px">Garantir minha vaga <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<p style="margin: -6px 0 0; text-align: center; font-size: 13px; color: #6A4E3E">Aceitamos Pix, cartão de débito e cartão de crédito.</p>
+<ul class="beneficios-pacote"><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Aulas teóricas e práticas</span></li><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Ensaios corais orientados</span></li><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Apostila didática impressa inclusa</span></li><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Material de apoio e partituras</span></li><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Grupo exclusivo no WhatsApp</span></li><li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>Certificado de participação</span></li></ul>
+<a class="pulse" href="#inscricao" aria-label="Abrir inscrição na formação" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px">Garantir minha vaga <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p style="margin: -6px 0 0; text-align: center; font-size: 13px; color: #6A4E3E">Aceitamos Pix e cartão de crédito.</p>
 </div>
 </div>
 <p style="margin: 32px 0 0; text-align: center; font-size: 14px; color: #6A4E3E"><strong style="color: #7A2335">Inscrições limitadas.</strong></p>
-</div>
-</section>
-
-<!-- INSCRIÇÃO -->
-<section id="inscricao" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<div style="background: #FAEDD8; border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 320px">
-<p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7A2335">Inscrição</p><h2 style="margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: #2B1A14">Se inscreva na <span class="ser" style="color: #7A2335">Semana de Formação 2027</span></h2>
-<p style="margin: 16px 0 24px; font-size: 16px; line-height: 1.6; color: #6A4E3E">Preencha seus dados e nossa equipe envia o link de pagamento pelo WhatsApp para você concluir a inscrição.</p>
-<p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7">1º a 5 de fevereiro de 2027 · das 19h às 21h<br>5 dias de formação presencial · 20 horas<br>Paróquia de Sant'Ana - Diocese de São José dos Campos · São José dos Campos – SP</p>
-<p style="margin: 20px 0 0"><span style="display: inline-flex; background: #5E1726; color: #E8B84F; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Inscrições limitadas</span></p>
-</div>
-<div style="flex: 1 1 420px; background: #FFFFFF; border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(74,20,32,.1)">
-<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
-<form ref="{{formRef}}" onSubmit="{{submitForm}}" style="display: flex; flex-direction: column; gap: 16px; position: relative">
-<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A2335">Dados pessoais</p>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Nome completo<input name="nome" type="text" placeholder="Seu nome completo" required autocomplete="name" maxlength="120" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">CPF<input name="cpf" type="text" placeholder="000.000.000-00" required inputmode="numeric" maxlength="14" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label><label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Data de nascimento<input name="nascimento" type="date" placeholder="" required  style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label></div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">E-mail<input name="email" type="email" placeholder="voce@email.com" required autocomplete="email" maxlength="160" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label><label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">WhatsApp com DDD<input name="whatsapp" type="tel" placeholder="(00) 00000-0000" required autocomplete="tel" maxlength="20" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label></div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><label style="flex: 3 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Cidade<input name="cidade" type="text" placeholder="Sua cidade" required autocomplete="address-level2" maxlength="80" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label><label style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Estado<select name="uf" required style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 12px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></label></div>
-<p style="margin: 8px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A2335">Perfil do participante</p>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Paróquia, comunidade ou instituição<input name="paroquia" type="text" placeholder="Ex.: Paróquia São José" required maxlength="160" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Diocese<input name="diocese" type="text" placeholder="Ex.: Diocese de São José dos Campos" maxlength="120" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"></label>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Atuação musical<select name="atuacao" required style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 12px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"><option value="">Selecione</option><option>Coralista</option><option>Cantor(a)</option><option>Regente</option><option>Instrumentista</option><option>Ministro(a) de música</option><option>Iniciante</option><option>Outra</option></select></label><label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Classificação vocal<select name="voz" required style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 12px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box"><option value="">Selecione</option><option>Soprano</option><option>Contralto</option><option>Tenor</option><option>Baixo</option><option>Não sei informar</option></select></label></div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Observações adicionais<textarea name="obs" rows="3" maxlength="1000" placeholder="Opcional" style="min-height: 88px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 12px 14px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box; resize: vertical"></textarea></label>
-<p style="margin: 8px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A2335">Pagamento</p>
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px">
-<legend style="font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0">Forma de pagamento</legend>
-<label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; font-size: 15px; background: #FFFFFF; cursor: pointer"><input type="radio" name="pagamento" value="pix" checked="{{payPix}}" onChange="{{choosePix}}"> Pix</label>
-<label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; font-size: 15px; background: #FFFFFF; cursor: pointer"><input type="radio" name="pagamento" value="debito" checked="{{payDeb}}" onChange="{{chooseDeb}}"> Cartão de débito</label>
-<label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; font-size: 15px; background: #FFFFFF; cursor: pointer"><input type="radio" name="pagamento" value="credito_vista" checked="{{payCv}}" onChange="{{chooseCv}}"> Crédito à vista</label>
-<label style="flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 14px; font-size: 15px; background: #FFFFFF; cursor: pointer"><input type="radio" name="pagamento" value="credito_parcelado" checked="{{payCp}}" onChange="{{chooseCp}}"> Crédito parcelado</label>
-</fieldset>
-<sc-if value="{{isParc}}" hint-placeholder-val="{{ false }}">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Quantidade de parcelas<select name="parcelas" value="{{parcStr}}" onChange="{{onParc}}" style="min-height: 48px; border: 1px solid #E3CBA6; border-radius: 12px; padding: 0 12px; background: #FFFFFF; font-size: 15px; font-family: inherit; color: #2B1A14; width: 100%; box-sizing: border-box" data-options="parcOpts"></select></label>
-</sc-if>
-<div style="background: #FAEDD8; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #2B1A14">Valor da inscrição: <strong style="color: #7A2335">{{valorLinha}}</strong></div>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #2B1A14; cursor: pointer"><input type="checkbox" name="consentimento" required style="width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: #7A2335"><span>Autorizo o Instituto Padre Pio a tratar meus dados pessoais para gerir minha pré-inscrição e a entrar em contato comigo pelo WhatsApp e por e-mail sobre a Semana de Formação em Canto Coral e Liturgia do Instituto Padre Pio – Missão Chagas &amp; Rosas, de acordo com a Lei Geral de Proteção de Dados (LGPD).</span></label>
-<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Não preencha este campo<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
-<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="background: #FDECEA; border: 1px solid #E8A5A0; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #7A1F1F">{{errMsg}}</div></sc-if>
-<button type="submit" class="pulse" disabled="{{sending}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px; border: 0; cursor: pointer; margin-top: 8px; width: 100%">{{btnLabel}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6A4E3E; text-align: center">Não pedimos dados de cartão, senhas ou dados bancários. As instruções de pagamento são enviadas pela nossa equipe no WhatsApp.</p>
-</form>
-</sc-if>
-<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="padding: 32px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px">
-<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg>
-<p style="margin: 0; font-size: 22px; font-weight: 800">Pré-inscrição recebida com sucesso!</p>
-<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #6A4E3E">Agradecemos seu interesse em participar da Semana de Formação em Canto Coral e Liturgia.</p>
-<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #6A4E3E">Nossa equipe entrará em contato pelo WhatsApp informado para encaminhar as instruções de pagamento, conforme a modalidade selecionada.</p>
-<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #6A4E3E">Sua vaga será confirmada após a identificação do pagamento.</p>
-</div>
-</sc-if>
-</div>
 </div>
 </section>
 
@@ -477,7 +456,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Quem pode participar da formação?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Cantores, coralistas, regentes, músicos, agentes de pastoral e todas as pessoas interessadas em aprimorar seus conhecimentos de canto coral e liturgia.</p></details>
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Preciso ter experiência musical para participar?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Não. A formação é destinada tanto a iniciantes quanto a pessoas que já possuem experiência musical e atuação em corais ou na liturgia.</p></details>
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Preciso saber ler partitura?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Não. A formação acolhe iniciantes e oferece uma trilha de base musical para quem está começando.</p></details>
-<details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Como funciona o pagamento?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">O pagamento pode ser feito em até 12x no cartão de crédito ou à vista. Aceitamos Pix, cartão de débito e cartão de crédito.</p></details>
+<details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Como funciona o pagamento?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Você pode pagar à vista via Pix ou em até 12x no cartão de crédito. A inscrição é confirmada após a identificação do pagamento.</p></details>
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Posso inscrever o coral inteiro da minha paróquia?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Sim. Fale com a equipe para fazer a inscrição do grupo.</p></details>
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>Vou receber certificado?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Sim. Todos os participantes recebem certificado de participação ao final da formação.</p></details>
 <details class="faq" style="border-radius: 14px; overflow: hidden; border: 1px solid #C9973B; box-shadow: 0 6px 18px rgba(185,134,47,.15)"><summary style="min-height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 20px; background: linear-gradient(90deg, #C9973B 0%, #E2BC6A 50%, #C9973B 100%); color: #000000; font-size: 16px; font-weight: 800"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; transition: transform .2s"><path d="M9 6l6 6-6 6"></path></svg>O que devo levar?</summary><p style="margin: 0; padding: 20px 24px 24px; font-size: 15px; line-height: 1.65; color: #222222; background: #FFFFFF">Roupas confortáveis, garrafa de água, caderno e, se tiver, seu repertório da paróquia. A lista completa é enviada após a confirmação.</p></details>
@@ -524,12 +503,37 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 <a class="ring" href="https://wa.me/5512981260142" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 60px; height: 60px; border-radius: 999px; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg></a>
 </div>
 </template>
+<dialog id="inscricao" class="inscricao-dialog" aria-labelledby="inscricao-titulo">
+  <div class="inscricao-header">
+    <button type="button" class="inscricao-fechar" aria-label="Fechar inscrição">×</button>
+    <p class="inscricao-kicker">Semana de Formação 2027</p>
+    <h2 id="inscricao-titulo">Garanta sua vaga</h2>
+    <p class="inscricao-sub">Canto Coral e Liturgia • Apostila inclusa</p>
+  </div>
+  <form id="inscricao-form" class="inscricao-form">
+    <label>Nome completo<input name="nome" autocomplete="name" placeholder="Digite seu nome completo" required maxlength="120"></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="voce@email.com" required maxlength="160"></label>
+    <label>Celular / WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required maxlength="20"></label>
+    <fieldset class="inscricao-metodos"><legend>Forma de pagamento</legend>
+      <label class="inscricao-metodo"><input type="radio" name="pagamento" value="pix" checked><span><strong>PIX</strong><small>À vista</small></span><strong id="inscricao-pix-valor"></strong></label>
+      <label class="inscricao-metodo"><input type="radio" name="pagamento" value="credito"><span><strong>Cartão de crédito</strong><small>Em até 12 parcelas</small></span><strong id="inscricao-credito-valor"></strong></label>
+    </fieldset>
+    <div class="inscricao-total"><span>Valor da inscrição</span><strong id="inscricao-total"></strong></div>
+    <label class="inscricao-consent"><input type="checkbox" name="consentimento" required><span>Autorizo o uso dos meus dados para gerir a inscrição e receber informações sobre a formação por e-mail e WhatsApp.</span></label>
+    <div class="inscricao-honeypot" aria-hidden="true"><label>Deixe em branco<input name="site" tabindex="-1" autocomplete="off"></label></div>
+    <p id="inscricao-aviso" class="inscricao-aviso" role="status" hidden></p>
+    <button type="submit" id="inscricao-continuar" class="inscricao-confirmar">Prosseguir para pagamento</button>
+    <p id="inscricao-rodape" class="inscricao-seguro">Não solicitamos dados bancários ou de cartão neste formulário.</p>
+  </form>
+</dialog>
+
 <script>
 /* ═══ CONFIGURAÇÃO ═══
    Cole aqui, entre as aspas, a URL do App da Web do Google Apps Script (termina em /exec).
    Enquanto estiver vazia, o formulário avisa que as pré-inscrições ainda não estão conectadas. */
 window.CONFIG_PAGINA = {
-  formEndpoint: ''
+  formEndpoint: '',
+  checkoutLinks: { lote1: { pix: '', credito: '' }, lote2: { pix: '', credito: '' } }
 };
 </script>
 <script>
@@ -732,8 +736,6 @@ class Component extends DCLogic {
     this.state = { tab: 0, sent: false, n: 1, now: Date.now(), fs: 'idle', errMsg: '', pag: 'pix', parc: 12, mapa: false };
     try { this.state.mapa = window.localStorage.getItem('pio-mapa-google') === 'sim'; } catch (e) {}
     this.carregarMapa = () => { try { window.localStorage.setItem('pio-mapa-google', 'sim'); } catch (e) {} this.setState({ mapa: true }); };
-    this.formRef = (el) => { this.formEl = el; };
-    this.submitForm = (e) => { if (e && e.preventDefault) e.preventDefault(); this.enviar(); };
     this.popRef = (el) => { this.popEl = el; };
     this.endRef = (el) => { this.endEl = el; };
     this.openPop = () => {
@@ -779,54 +781,6 @@ class Component extends DCLogic {
     const t = this.state.now || Date.now();
     return t >= Date.parse('2027-01-01T00:00:00-03:00') ? { vista: 327, prazo: 357 } : { vista: 247, prazo: 297 };
   }
-  async enviar() {
-    if (this.state.fs === 'sending') return;
-    const f = this.formEl;
-    if (!f) return;
-    const val = (n) => (f.elements[n] && f.elements[n].value ? String(f.elements[n].value).trim() : '');
-    const cpf = val('cpf').replace(/\D/g, '');
-    const cpfOk = (() => {
-      if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
-      const dig = (b) => { let s = 0; for (let i = 0; i < b.length; i++) s += Number(b[i]) * (b.length + 1 - i); const r = (s * 10) % 11; return r === 10 ? 0 : r; };
-      return dig(cpf.slice(0, 9)) === Number(cpf[9]) && dig(cpf.slice(0, 10)) === Number(cpf[10]);
-    })();
-    if (f.elements.cpf) f.elements.cpf.setCustomValidity(cpfOk ? '' : 'Informe um CPF válido.');
-    const fone = val('whatsapp').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
-    if (f.elements.whatsapp) f.elements.whatsapp.setCustomValidity(fone.length >= 10 && fone.length <= 11 ? '' : 'Informe o WhatsApp com DDD.');
-    if (!f.reportValidity()) return;
-    const endpoint = String(this.props.formEndpoint || '').trim();
-    if (!endpoint) {
-      this.setState({ fs: 'error', errMsg: 'As pré-inscrições ainda não estão conectadas ao sistema. Seus dados continuam preenchidos; tente novamente mais tarde ou fale com a equipe pelo WhatsApp.' });
-      return;
-    }
-    if (!this.chave) {
-      this.chave = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : ('k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
-    }
-    const dados = {
-      chave: this.chave, nome: val('nome'), cpf: val('cpf'), nascimento: val('nascimento'), email: val('email'),
-      whatsapp: val('whatsapp'), cidade: val('cidade'), uf: val('uf'), paroquia: val('paroquia'), diocese: val('diocese'),
-      atuacao: val('atuacao'), voz: val('voz'), obs: val('obs'), pagamento: this.state.pag,
-      parcelas: this.state.pag === 'credito_parcelado' ? this.state.parc : 1,
-      consentimento: !!(f.elements.consentimento && f.elements.consentimento.checked), site: val('site')
-    };
-    this.setState({ fs: 'sending', errMsg: '' });
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const limite = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
-    try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados), redirect: 'follow', signal: ctrl ? ctrl.signal : undefined });
-      const out = await res.json();
-      if (out && out.ok === true) {
-        this.chave = null;
-        this.setState({ fs: 'ok', sent: true });
-      } else {
-        this.setState({ fs: 'error', errMsg: (out && out.mensagem) || 'Não foi possível registrar sua pré-inscrição. Seus dados continuam preenchidos; tente novamente.' });
-      }
-    } catch (err) {
-      this.setState({ fs: 'error', errMsg: 'Não foi possível enviar agora. Verifique sua conexão e tente novamente: seus dados continuam preenchidos.' });
-    } finally {
-      clearTimeout(limite);
-    }
-  }
   renderVals() {
     const n = this.state.n;
     const pad = (v) => (v < 10 ? '0' + v : String(v));
@@ -847,30 +801,7 @@ class Component extends DCLogic {
       popRef: this.popRef,
       endRef: this.endRef,
       closePop: this.closePop,
-      formRef: this.formRef,
-      submitForm: this.submitForm,
-      ...(() => {
-        const p = this.precoAtual();
-        const brl = (v) => v.toFixed(2).replace('.', ',');
-        const pag = this.state.pag, parc = this.state.parc;
-        const pick = (k) => () => this.setState({ pag: k });
-        const valorLinha = pag === 'credito_parcelado'
-          ? 'R$ ' + brl(p.prazo) + ' em ' + parc + 'x de R$ ' + brl(Math.round(p.prazo / parc * 100) / 100)
-          : 'R$ ' + brl(p.vista) + ' à vista';
-        const parcOpts = [];
-        for (let k = 2; k <= 12; k++) parcOpts.push({ v: String(k), label: k + 'x de R$ ' + brl(Math.round(p.prazo / k * 100) / 100) });
-        return {
-          payPix: pag === 'pix', payDeb: pag === 'debito', payCv: pag === 'credito_vista', payCp: pag === 'credito_parcelado',
-          choosePix: pick('pix'), chooseDeb: pick('debito'), chooseCv: pick('credito_vista'), chooseCp: pick('credito_parcelado'),
-          isParc: pag === 'credito_parcelado', parcStr: String(parc), parcOpts,
-          onParc: (e) => this.setState({ parc: Number(e.target.value) || 12 }),
-          valorLinha,
-          sending: this.state.fs === 'sending',
-          hasErr: this.state.fs === 'error' && !!this.state.errMsg,
-          errMsg: this.state.errMsg,
-          btnLabel: this.state.fs === 'sending' ? 'Enviando…' : (this.state.fs === 'error' ? 'Tentar novamente' : 'Garantir minha vaga')
-        };
-      })()
+
     };
   }
 }
@@ -884,6 +815,62 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
  window.addEventListener('resize',function(){if(window.innerWidth>900)closeMenu();});
 })();
 </script>
+<script>
+(function(){
+  'use strict';
+  const dialog=document.getElementById('inscricao'),form=document.getElementById('inscricao-form'),btn=document.getElementById('inscricao-continuar'),aviso=document.getElementById('inscricao-aviso');
+  const config=window.CONFIG_PAGINA||{};
+  let key='',lastTrigger=null,busy=false;
+  function price(){const second=Date.now()>=Date.parse('2027-01-01T00:00:00-03:00');return second?{lot:'lote2',pix:327,credito:357}:{lot:'lote1',pix:247,credito:297};}
+  function money(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  function payment(){return form.elements.pagamento.value;}
+  function linkFor(p,method){const raw=(config.checkoutLinks||{})[p.lot]?.[method];try{const url=new URL(raw);return url.protocol==='https:'?url.href:'';}catch(e){return '';}}
+  function endpoint(){try{const url=new URL(config.formEndpoint);return url.protocol==='https:'?url.href:'';}catch(e){return '';}}
+  function refresh(){
+    const p=price(), method=payment(), total=p[method];
+    document.getElementById('inscricao-pix-valor').textContent=money(p.pix);
+    document.getElementById('inscricao-credito-valor').textContent='12x '+money(p.credito/12);
+    document.getElementById('inscricao-total').textContent=money(total)+(method==='pix'?' à vista':' no crédito');
+    if(!busy)btn.textContent=endpoint()&&linkFor(p,method)?'Prosseguir para pagamento':endpoint()?'Registrar pré-inscrição':'Solicitar pagamento pelo WhatsApp';
+  }
+  function open(trigger){if(dialog.open)return;lastTrigger=trigger;refresh();dialog.showModal();document.documentElement.classList.add('inscricao-aberta');}
+  document.addEventListener('click',function(e){const a=e.target.closest('a[href="#inscricao"]');if(!a)return;e.preventDefault();const old=a.closest('dialog');if(old&&old.open)old.close();open(a);});
+  dialog.querySelector('.inscricao-fechar').addEventListener('click',()=>{if(!busy)dialog.close();});
+  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('inscricao-aberta');if(lastTrigger?.isConnected&&!lastTrigger.closest('dialog'))lastTrigger.focus();});
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if((e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)&&!busy)dialog.close();}});
+  form.addEventListener('change',refresh);
+  form.elements.whatsapp.addEventListener('input',()=>form.elements.whatsapp.setCustomValidity(''));
+  function warn(msg){aviso.textContent=msg;aviso.hidden=false;}
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;
+    const phone=form.elements.whatsapp.value.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+    if(!/^\d{10,11}$/.test(phone)){form.elements.whatsapp.setCustomValidity('Informe seu WhatsApp com DDD.');form.reportValidity();return;}
+    const name=form.elements.nome.value.trim();if(name.length<2){warn('Informe seu nome completo.');return;}
+    const p=price(),method=payment(), checkout=linkFor(p,method), ep=endpoint();
+    if(form.elements.site.value)return;
+    if(!key)key=typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    const data={chave:key,nome:name,email:form.elements.email.value.trim(),whatsapp:phone,pagamento:method,lote:p.lot,consentimento:form.elements.consentimento.checked,site:''};
+    aviso.hidden=true;
+    if(!ep){
+      const msg='Olá! Quero realizar minha inscrição na Semana de Formação 2027.\nNome: '+data.nome+'\nE-mail: '+data.email+'\nWhatsApp: '+data.whatsapp+'\nForma de pagamento: '+(method==='pix'?'PIX':'Cartão de crédito')+'\nValor: '+money(p[method])+'\nApostila inclusa. Gostaria de receber as instruções de pagamento.';
+      window.location.assign('https://wa.me/5512981260142?text='+encodeURIComponent(msg));return;
+    }
+    busy=true;btn.disabled=true;btn.textContent='Registrando inscrição…';
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+    try{
+      const response=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctrl.signal});
+      const result=await response.json();if(!result.ok)throw new Error(result.mensagem||'Não foi possível registrar a inscrição.');
+      if(checkout){window.location.assign(checkout);return;}
+      warn('Pré-inscrição registrada! Nossa equipe enviará as instruções de pagamento. Sua vaga será confirmada após a identificação do pagamento.');
+      form.reset(); key='';
+    }catch(err){warn('Não foi possível registrar sua inscrição agora. Tente novamente ou solicite atendimento pelo WhatsApp.');}
+    finally{clearTimeout(timer);busy=false;btn.disabled=false;refresh();}
+  });
+  refresh();
+})();
+</script>
+
 </body>
 </html>
 
