@@ -154,6 +154,36 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 @media (max-width:768px){.mapa-evento iframe{height:210px}.mapa-aviso{min-height:210px}}
 @media (max-width:900px){#app #sobre img.arte-evento{object-fit:contain!important;aspect-ratio:3 / 2!important;height:auto;border-radius:18px!important}}
 
+
+/* Layout editorial: metodologia e localização */
+.formato-editorial{background:#faf6f0;padding:84px 24px 88px}
+.formato-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.formato-foto{margin:16px 0 0 16px;position:relative;isolation:isolate}
+.formato-foto:before{content:"";position:absolute;border:1px solid #b9975d;inset:-16px 18px 20px -16px;z-index:-1}
+.formato-foto img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:4px}
+.formato-foto figcaption{font-size:12px;color:#725e55;margin-top:12px}
+.editorial-kicker{font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#8a652e;margin:0 0 16px}
+.formato-copy h2,.local-heading h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,4.2vw,62px);line-height:1.02;letter-spacing:-.018em;color:#591626;margin:0 0 20px}
+.formato-lead{font-size:16px;line-height:1.6;color:#67544b;margin:0 0 18px}
+.formato-lista{list-style:none;padding:0;margin:0}
+.formato-lista li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:17px;align-items:start;padding:18px 0;border-bottom:1px solid #ded0bd}
+.formato-lista li:last-child{border-bottom:0;padding-bottom:0}
+.formato-lista svg{width:29px;height:29px;color:#956d32;margin-top:1px}
+.formato-lista h3{font-size:18px;color:#591626;margin:0 0 5px;font-weight:700;line-height:1.3}
+.formato-lista p{font-size:14px;line-height:1.6;color:#65544c;margin:0}
+.local-editorial{padding:72px 24px;background:#f7f0e7;border-top:1px solid #e5d7c4;border-bottom:1px solid #e5d7c4}
+.local-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(32px,6vw,88px)}
+.local-heading h2{margin-bottom:0}
+.local-detalhes{display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px;padding:10px 0 10px 32px;border-left:1px solid #c6aa79}
+.local-pin{width:40px;height:40px;color:#956d32}
+.local-detalhes h3{font-size:25px;line-height:1.2;color:#591626;margin:0 0 6px}
+.local-diocese{font-size:14px;color:#795e4d;margin:0 0 18px}
+.local-detalhes address{font-style:normal;font-size:15px;line-height:1.7;color:#4c3a32}
+.local-route{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:48px;padding:0 22px;background:#591626;color:#fff;text-decoration:none;border-radius:6px;font-weight:700;font-size:14px;margin-top:24px}
+.local-route:hover,.local-route:focus-visible{color:#fff;background:#773043}
+.local-route:focus-visible{outline:2px solid #8a652e;outline-offset:4px}
+@media(max-width:800px){.formato-inner,.local-inner{grid-template-columns:minmax(0,1fr);gap:36px}.formato-foto{margin:12px 0 0 12px}.formato-foto:before{inset:-12px 14px 16px -12px}.local-detalhes{padding:22px 0 0;border-left:0;border-top:1px solid #c6aa79;grid-template-columns:32px minmax(0,1fr);gap:14px}.local-pin{width:30px;height:30px}.local-heading h2 br{display:none}}
+
 </style>
 </head>
 <body>
@@ -207,24 +237,32 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 <p style="margin: 0 0 16px">A Semana de Formação em Canto Coral e Liturgia do Instituto Padre Pio – Missão Chagas &amp; Rosas é uma experiência de formação musical e litúrgica destinada a cantores, coralistas, regentes, músicos, agentes de pastoral e pessoas que desejam aprimorar sua atuação musical nas celebrações.</p>
 <p style="margin: 0 0 16px">Durante cinco dias de formação, os participantes desenvolverão conhecimentos de técnica vocal, prática coral, interpretação musical e espiritualidade litúrgica, compreendendo a importância da música em cada momento da Santa Missa.</p>
 <p style="margin: 0 0 20px">Do primeiro aquecimento vocal à condução de um ensaio coral, a formação contempla tanto iniciantes quanto pessoas que já possuem experiência musical, com professores que unem formação acadêmica e prática pastoral.</p>
-<ul style="margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a3 3 0 0 1 0 7"></path><path d="M21 21v-1a5 5 0 0 0-3-4.6"></path></svg><span><strong>Professores:</strong> Maryhelen Chagas e André Laitano.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span><strong>Data:</strong> 1º a 5 de fevereiro de 2027.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg><span><strong>Duração:</strong> 5 dias de formação presencial.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Horário:</strong> das 19h às 21h.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg><span><strong>Carga horária total:</strong> 20 horas.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><strong>Local:</strong> <a class="info-link" href="https://www.google.com/maps/search/?api=1&amp;query=Par%C3%B3quia%20de%20Sant%27Ana%2C%20Pra%C3%A7a%20Monsenhor%20Luiz%20Gonzaga%20Alves%20Cavalheiro%2C%20250%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%20-%20SP" target="_blank" rel="noopener noreferrer" aria-label="Paróquia de Sant'Ana - Diocese de São José dos Campos (abre o Google Maps em nova aba)">Paróquia de Sant'Ana - Diocese de São José dos Campos</a>.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 21V10l8-6 8 6v11"></path><path d="M9 21v-6h6v6"></path></svg><span><strong>Endereço:</strong> Praça Monsenhor Luiz Gonzaga Alves Cavalheiro, 250 – Santana, São José dos Campos – SP, CEP 12211-730.</span></li></ul>
-<div class="mapa-evento"><sc-if value="{{mapaOn}}" hint-placeholder-val="{{ false }}"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6261.897665031216!2d-45.896360699999995!3d-23.159356799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc49e799b61413%3A0x8fc3a39da8ac1222!2sPar%C3%B3quia%20de%20Sant'Ana%20-%20Diocese%20de%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos!5e1!3m2!1spt-BR!2sbr!4v1796997390318!5m2!1spt-BR!2sbr" width="100%" height="230" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Localização da Paróquia de Sant'Ana - Diocese de São José dos Campos"></iframe></sc-if><sc-if value="{{mapaOff}}" hint-placeholder-val="{{ true }}"><div class="mapa-aviso" role="region" aria-label="Localização do evento"><strong>Localização do evento</strong><p>Paróquia de Sant'Ana - Diocese de São José dos Campos.</p><p>Para visualizar o mapa interativo, autorize o carregamento do conteúdo externo do Google Maps.</p><button type="button" onClick="{{carregarMapa}}">Carregar mapa</button></div></sc-if></div>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.1593568%2C-45.8963607" target="_blank" rel="noopener noreferrer" class="link-como-chegar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Como chegar<span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
+<ul style="margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span><strong>Data:</strong> 1º a 5 de fevereiro de 2027.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Horário:</strong> das 19h às 21h.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg><span><strong>Carga horária total:</strong> 20 horas.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><strong>Local:</strong> <a class="info-link" href="#localizacao">Paróquia de Sant’Ana – São José dos Campos</a>.</span></li></ul>
 <ul style="margin: 12px 0 28px; padding: 0; list-style: none; font-size: 15px; line-height: 1.5"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg><span><strong>Modalidade:</strong> Presencial.</span></li></ul>
-<a class="pulse" href="#inscricao" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px">Inscreva-se <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="pulse" href="#inscricao" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px">Garantir minha vaga <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
 </section>
 
 <!-- FORMATO DO CURSO -->
-<section style="max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px">
-<div style="text-align: center; margin-bottom: 40px"><p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7A2335">Como funciona</p><h2 style="margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: #2B1A14; text-align: center">Formato do curso</h2></div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div class="lift" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #EEDCBF; border-radius: 24px; padding: 36px 24px; text-align: center; box-shadow: 0 10px 30px rgba(74,20,32,.08); display: flex; flex-direction: column; align-items: center; gap: 20px"><span style="width: 72px; height: 72px; border-radius: 20px; background: #FAEDD8; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 3.5a3 3 0 0 1 0 7"></path><path d="M21 21v-1a5 5 0 0 0-3-4.6"></path></svg></span><p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Aulas presenciais, teóricas e práticas</p></div>
-<div class="lift" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #EEDCBF; border-radius: 24px; padding: 36px 24px; text-align: center; box-shadow: 0 10px 30px rgba(74,20,32,.08); display: flex; flex-direction: column; align-items: center; gap: 20px"><span style="width: 72px; height: 72px; border-radius: 20px; background: #FAEDD8; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg></span><p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Material de apoio e partituras para estudo</p></div>
-<div class="lift" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #EEDCBF; border-radius: 24px; padding: 36px 24px; text-align: center; box-shadow: 0 10px 30px rgba(74,20,32,.08); display: flex; flex-direction: column; align-items: center; gap: 20px"><span style="width: 72px; height: 72px; border-radius: 20px; background: #FAEDD8; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span><p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Ensaios por naipe e com o coro completo</p></div>
-<div class="lift" style="flex: 1 1 220px; background: #FFFFFF; border: 1px solid #EEDCBF; border-radius: 24px; padding: 36px 24px; text-align: center; box-shadow: 0 10px 30px rgba(74,20,32,.08); display: flex; flex-direction: column; align-items: center; gap: 20px"><span style="width: 72px; height: 72px; border-radius: 20px; background: #FAEDD8; display: flex; align-items: center; justify-content: center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#7A2335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg></span><p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35">Grupo de suporte no WhatsApp para tirar suas dúvidas</p></div>
-</div>
+<section id="formato" class="formato-editorial" aria-labelledby="formato-titulo">
+  <div class="formato-inner">
+    <figure class="formato-foto">
+      <img src="/assets/galeria/grupo-de-coral/foto-03.jpg" alt="Integrantes do grupo de coral do Instituto Padre Pio reunidos na igreja" width="1600" height="1066" loading="lazy" decoding="async">
+      <figcaption>Coral do Instituto Padre Pio</figcaption>
+    </figure>
+    <div class="formato-copy">
+      <p class="editorial-kicker">Metodologia de ensino</p>
+      <h2 id="formato-titulo">Uma experiência completa de formação musical</h2>
+      <p class="formato-lead">Uma metodologia que conecta orientação, prática e acompanhamento.</p>
+      <ul class="formato-lista">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-1a6 6 0 0 1 12 0v1"></path><circle cx="9" cy="7" r="3"></circle><path d="M16 3.5a3 3 0 0 1 0 7M21 21v-1a5 5 0 0 0-3-4.6"></path></svg><div><h3>Aulas presenciais</h3><p>Orientação teórica e exercícios práticos.</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2v15"></path></svg><div><h3>Material de apoio</h3><p>Partituras e conteúdos para estudo. Veja as condições da apostila no investimento.</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><div><h3>Ensaios orientados</h3><p>Trabalho por naipes e com o coro completo.</p></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"></path></svg><div><h3>Acompanhamento</h3><p>Grupo exclusivo no WhatsApp para dúvidas e orientações.</p></div></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- PARA QUEM -->
@@ -401,6 +439,25 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
 </sc-if>
 </div>
 </div>
+</section>
+
+<!-- LOCAL DO EVENTO -->
+<section id="localizacao" class="local-editorial" aria-labelledby="local-titulo">
+  <div class="local-inner">
+    <div class="local-heading">
+      <p class="editorial-kicker">Local do evento</p>
+      <h2 id="local-titulo">Onde nos<br>encontraremos.</h2>
+    </div>
+    <div class="local-detalhes">
+      <svg class="local-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+      <div>
+        <h3>Paróquia de Sant’Ana</h3>
+        <p class="local-diocese">Diocese de São José dos Campos</p>
+        <address>Praça Monsenhor Luiz Gonzaga Alves Cavalheiro, 250<br>Santana – São José dos Campos – SP<br>CEP 12211-730</address>
+        <a class="local-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.1593568%2C-45.8963607" target="_blank" rel="noopener noreferrer">Como chegar <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg><span class="sr-only"> (abre o Google Maps em nova aba)</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PERGUNTAS FREQUENTES -->
@@ -829,3 +886,4 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
 </script>
 </body>
 </html>
+
