@@ -80,8 +80,6 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
  #app #sobre img{object-fit:contain!important;aspect-ratio:auto!important;height:auto;border-radius:18px!important}
  #app #sobre>div{gap:26px!important}
  #app #sobre>div>div:first-child>span{position:static!important;display:inline-block;margin-top:12px}
- #app #aprender [role=tabpanel]{border:1px solid #E6E6E6!important;padding:20px!important;min-height:0!important}
- #app #aprender [role=tab]{border:1px solid #E6E6E6!important;margin:0!important;min-height:48px!important}
  #app #investimento>div>div:first-child{margin-bottom:36px!important}
  #app #investimento>div>div:nth-child(2)>div{padding:40px 20px 24px!important;max-width:100%}
  #app #inscricao>div{padding:20px!important;gap:24px!important}
@@ -111,7 +109,6 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:1
  #app header>div:nth-child(2)>a:first-child img{width:40px!important;height:40px!important;flex-shrink:0}
  #app header>div:nth-child(2)>a:first-child span{font-size:13px!important}
  #app section .lift{min-width:0;max-width:100%}
- #app #aprender [role=tablist],#app #aprender [role=tabpanel]{flex:1 1 100%!important;min-width:0}
  #app #inscricao>div{padding:14px!important}
  #app #inscricao>div>div{flex:1 1 100%!important}
  #app #inscricao>div>div:nth-child(2){padding:16px!important}
@@ -229,6 +226,38 @@ html.inscricao-aberta{overflow:hidden}
 .pio-inscricoes-ticker:focus-visible{outline:2px solid #7A2335;outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.pio-ticker-track{animation:none;will-change:auto}}
 </style>
+<style id="pio-programa-aprovado">
+
+#aprender{--vinho:#7A2335;--vinho-escuro:#541323;--dourado:#C9973B;--texto:#261A18;--muted:#725E55;--linha:#E9DFD7}
+#aprender *{box-sizing:border-box}
+#aprender .program-head{text-align:center;margin:0 0 46px}
+#aprender .program-head h2{font-size:clamp(27px,3vw,38px);line-height:1.12;letter-spacing:-.025em;text-transform:uppercase;margin:0;color:#171717;font-weight:800}
+#aprender .program-head:after{content:"";display:block;width:130px;height:3px;background:var(--dourado);margin:22px auto 0}
+#aprender .program-layout{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1050px;margin:auto;align-items:start;border:1px solid var(--linha);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 36px #57243209}
+#aprender .program-tabs{display:flex;flex-direction:column;align-self:stretch;border-right:1px solid var(--linha);padding:16px 0;background:#fff}
+#aprender .program-tab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;width:100%;min-height:64px;text-align:left;font-family:inherit;font-size:14px;line-height:1.4;font-weight:750;border:0;border-bottom:1px solid #F1EAE4;background:#fff;color:#2A2422;cursor:pointer;transition:background .18s,color .18s}
+#aprender .program-tab:last-child{border-bottom:0}
+#aprender .program-tab:hover:not([aria-selected=true]){background:#FBF7F4;color:var(--vinho)}
+#aprender .program-tab[aria-selected=true]{background:var(--vinho);color:#fff;box-shadow:inset 4px 0 0 var(--dourado);font-weight:800}
+#aprender .program-tab[aria-selected=true] .chev{color:#F4D286}
+#aprender .chev{font-size:18px;font-weight:400;color:var(--dourado);line-height:1}
+#aprender .program-tab:focus-visible{outline:3px solid var(--dourado);outline-offset:-3px}
+#aprender .program-panel{padding:32px 36px 38px;min-height:387px;background:white}
+#aprender .program-panel[hidden]{display:none!important}
+#aprender .program-panel h2{font-size:clamp(25px,2.6vw,32px);color:var(--vinho);letter-spacing:-.025em;line-height:1.15;margin:0 0 10px;font-weight:800}
+#aprender .intro{font-size:15px;color:var(--muted);line-height:1.65;margin:0 0 26px;max-width:690px}
+#aprender .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#aprender .module{background:#fff;border:1px solid var(--linha);border-top:2px solid #C9973B;border-radius:10px;padding:17px 18px 19px;min-width:0}
+#aprender .module-label{color:#8D6825;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:800;margin:0 0 6px}
+#aprender .module h3{font-size:16px;line-height:1.3;color:var(--vinho-escuro);margin:0 0 9px;font-weight:800}
+#aprender .module ul{padding-left:17px;margin:0;color:#3D3432;font-size:14px;line-height:1.62}
+#aprender .module li+li{margin-top:4px}
+#aprender .module li::marker{color:var(--dourado)}
+@media(max-width:760px){#aprender .program-head{margin-bottom:30px}#aprender .program-layout{grid-template-columns:1fr}#aprender .program-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border-right:0;border-bottom:1px solid var(--linha)}#aprender .program-tab{padding:14px 12px;min-height:56px;font-size:13px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}#aprender .program-tab:nth-last-child(-n+2){border-bottom:0}#aprender .program-panel{padding:24px 18px}#aprender .modules{gap:12px}}
+@media(max-width:460px){#aprender .modules{grid-template-columns:1fr}#aprender .program-panel h2{font-size:25px}#aprender .intro{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){#aprender *{transition:none!important}}
+
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -255,13 +284,13 @@ html.inscricao-aberta{overflow:hidden}
 <div style="flex: 999 1 520px; min-width: 0; text-align: center">
 <h1 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.1; font-weight: 800; letter-spacing: -0.015em; color: #FFFFFF">Semana de Formação em Canto Coral e Liturgia</h1>
 <p style="margin: 6px 0 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; font-weight: 600; color: #E8B84F">Prepare sua voz. Cante em harmonia. Sirva à liturgia.</p>
-<p style="margin: 10px auto 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #F6EBDD">5 dias de formação presencial para desenvolver sua técnica vocal, praticar o canto em coro e compreender o papel da música em cada momento da Missa.</p>
+<p style="margin: 10px auto 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #F6EBDD">5 dias de formação presencial para desenvolver sua técnica vocal, praticar o canto em coro e desenvolver a leitura musical por meio do solfejo.</p>
 <a class="pulse" href="#inscricao" style="margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 26px; min-height: 50px">Inscreva-se <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
 </section>
 
-<div class="pio-inscricoes-ticker" tabindex="0" role="region" aria-label="Diferenciais: técnica vocal, prática coral, solfejo e leitura musical, canto litúrgico, regência coral e diploma de participação"><div class="pio-ticker-track" aria-hidden="true"><div class="pio-ticker-group"><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>CANTO LITÚRGICO <span class="pio-ticker-star">★</span></span><span>REGÊNCIA CORAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>CANTO LITÚRGICO <span class="pio-ticker-star">★</span></span><span>REGÊNCIA CORAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span></div><div class="pio-ticker-group"><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>CANTO LITÚRGICO <span class="pio-ticker-star">★</span></span><span>REGÊNCIA CORAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>CANTO LITÚRGICO <span class="pio-ticker-star">★</span></span><span>REGÊNCIA CORAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span></div></div></div>
+<div class="pio-inscricoes-ticker" tabindex="0" role="region" aria-label="Diferenciais: técnica vocal, prática coral, solfejo e leitura musical, atividades práticas de técnica vocal e diploma de participação"><div class="pio-ticker-track" aria-hidden="true"><div class="pio-ticker-group"><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>ATIVIDADES PRÁTICAS DE TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>ATIVIDADES PRÁTICAS DE TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span></div><div class="pio-ticker-group"><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>ATIVIDADES PRÁTICAS DE TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span><span>TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>PRÁTICA CORAL <span class="pio-ticker-star">★</span></span><span>SOLFEJO E LEITURA MUSICAL <span class="pio-ticker-star">★</span></span><span>ATIVIDADES PRÁTICAS DE TÉCNICA VOCAL <span class="pio-ticker-star">★</span></span><span>DIPLOMA DE PARTICIPAÇÃO <span class="pio-ticker-star">★</span></span></div></div></div>
 
 <!-- CAPA + INFORMAÇÕES -->
 <section id="sobre" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 64px">
@@ -272,8 +301,8 @@ html.inscricao-aberta{overflow:hidden}
 <div style="flex: 1 1 460px; min-width: 0; font-size: 16px; line-height: 1.7">
 <p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7A2335">Sobre o curso</p>
 <p style="margin: 0 0 16px">A Semana de Formação em Canto Coral e Liturgia do Instituto Padre Pio – Missão Chagas &amp; Rosas é uma experiência de formação musical e litúrgica destinada a cantores, coralistas, regentes, músicos, agentes de pastoral e pessoas que desejam aprimorar sua atuação musical nas celebrações.</p>
-<p style="margin: 0 0 16px">Durante cinco dias de formação, os participantes desenvolverão conhecimentos de técnica vocal, prática coral, interpretação musical e espiritualidade litúrgica, compreendendo a importância da música em cada momento da Santa Missa.</p>
-<p style="margin: 0 0 20px">Do primeiro aquecimento vocal à condução de um ensaio coral, a formação contempla tanto iniciantes quanto pessoas que já possuem experiência musical, com professores que unem formação acadêmica e prática pastoral.</p>
+<p style="margin: 0 0 16px">Durante cinco dias de formação, os participantes desenvolverão conhecimentos de técnica vocal, prática coral, interpretação musical, percepção auditiva e solfejo, aplicados ao desenvolvimento do canto coletivo.</p>
+<p style="margin: 0 0 20px">Do primeiro aquecimento vocal à prática em conjunto, a formação contempla tanto iniciantes quanto pessoas que já possuem experiência musical, com professores que unem formação acadêmica e prática pastoral.</p>
 <ul style="margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span><strong>Previsão de realização:</strong> Final de janeiro ou primeira semana de fevereiro de 2027. Data a confirmar.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span><strong>Horário:</strong> das 19h às 21h.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg><span><strong>Carga horária total:</strong> 20 horas.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span><strong>Local:</strong> <a class="info-link" href="#localizacao">São José dos Campos – SP (local a confirmar)</a>.</span></li></ul>
 <ul style="margin: 12px 0 28px; padding: 0; list-style: none; font-size: 15px; line-height: 1.5"><li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#720014" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg><span><strong>Modalidade:</strong> Presencial.</span></li></ul>
 <a class="pulse" href="#inscricao" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 56px">Garantir minha vaga <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -318,32 +347,62 @@ html.inscricao-aberta{overflow:hidden}
 
 <!-- CONTEÚDO PROGRAMÁTICO (abas) -->
 <section id="aprender" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<div style="text-align: center; margin-bottom: 56px"><h2 style="margin: 0; font-size: clamp(28px, 3vw, 36px); font-weight: 800; text-transform: uppercase; color: #111111">Conteúdo programático</h2><div style="width: 200px; height: 3px; background: #A6E7EA; margin: 28px auto 0"></div></div>
-<div style="max-width: 830px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch">
-<div role="tablist" aria-orientation="vertical" aria-label="Trilhas de formação" style="flex: 1 1 260px; display: flex; flex-direction: column; background: #FFFFFF">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-<sc-if value="{{t.active}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" onClick="{{t.pick}}" style="min-height: 68px; width: 100%; text-align: left; padding: 14px 24px; font-size: 15px; font-weight: 400; line-height: 1.15; text-transform: uppercase; cursor: pointer; box-sizing: border-box; color: #222222; font-family: Inter, system-ui, sans-serif; border: 1px solid #E6E6E6; border-right: 0; background: #F7F7F7; position: relative; z-index: 1; margin-right: -1px">{{t.label}}</button></sc-if>
-<sc-if value="{{t.inactive}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" onClick="{{t.pick}}" style="min-height: 68px; width: 100%; text-align: left; padding: 14px 24px; font-size: 15px; font-weight: 400; line-height: 1.15; text-transform: uppercase; cursor: pointer; box-sizing: border-box; color: #222222; font-family: Inter, system-ui, sans-serif; border: 0; border-right: 1px solid #E6E6E6; background: #FFFFFF">{{t.label}}</button></sc-if>
-</sc-for>
-<div style="flex-grow: 1; border-right: 1px solid #E6E6E6"></div>
-</div>
-<div role="tabpanel" style="flex: 999 1 420px; min-width: 0; min-height: 300px; background: #F7F7F7; border: 1px solid #E6E6E6; border-left: 0; padding: 24px 40px 32px; box-sizing: border-box">
-<sc-if value="{{tab0}}" hint-placeholder-val="{{ true }}">
-<ul style="margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.6; color: #222222"><li>Respiração, apoio e postura para o canto</li><li>Emissão, ressonância e articulação do texto</li><li>Afinação individual e em grupo</li><li>Aquecimento e cuidados com a saúde vocal</li></ul>
-</sc-if><sc-if value="{{tab1}}" hint-placeholder-val="{{ false }}">
-<ul style="margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.6; color: #222222"><li>Classificação vocal e organização dos naipes</li><li>Escuta, equilíbrio e fusão de vozes</li><li>Dinâmica, fraseado e expressão em conjunto</li><li>Ensaios por naipe e ensaio geral</li></ul>
-</sc-if><sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}">
-<ul style="margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.6; color: #222222"><li>O lugar da música em cada parte da Missa</li><li>Salmo responsorial: preparação e proclamação</li><li>Repertório para os tempos litúrgicos</li><li>Espiritualidade do ministério de música</li></ul>
-</sc-if><sc-if value="{{tab3}}" hint-placeholder-val="{{ false }}">
-<ul style="margin: 0; padding: 0 0 0 20px; list-style: disc; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.6; color: #222222"><li>Iniciação à leitura de partitura e ritmo</li><li>Percepção e solfejo aplicados ao repertório</li><li>Gestual básico de regência</li><li>Como planejar e conduzir um ensaio</li></ul>
-</sc-if>
-</div>
-</div>
+<div class="program-head"><h2>Conteúdo programático</h2></div>
+  <div class="program-layout">
+    <nav class="program-tabs" role="tablist" aria-label="Áreas do conteúdo programático" aria-orientation="vertical">
+      <button class="program-tab" type="button" role="tab" id="tab-vocal" aria-controls="painel-vocal" aria-selected="true" tabindex="0">Técnica vocal <span class="chev" aria-hidden="true">›</span></button>
+      <button class="program-tab" type="button" role="tab" id="tab-passos" aria-controls="painel-passos" aria-selected="false" tabindex="-1">Atividades práticas de técnica vocal <span class="chev" aria-hidden="true">›</span></button>
+      <button class="program-tab" type="button" role="tab" id="tab-coral" aria-controls="painel-coral" aria-selected="false" tabindex="-1">Prática coral <span class="chev" aria-hidden="true">›</span></button>
+      <button class="program-tab" type="button" role="tab" id="tab-solfejo" aria-controls="painel-solfejo" aria-selected="false" tabindex="-1">Solfejo e leitura musical <span class="chev" aria-hidden="true">›</span></button>
+    </nav>
+    <div>
+      <div class="program-panel" role="tabpanel" id="painel-vocal" aria-labelledby="tab-vocal" tabindex="0">
+        <h2>Técnica vocal</h2>
+        <p class="intro">Fundamentos da produção vocal, desenvolvimento técnico e musicalidade.</p>
+        <div class="modules">
+          <article class="module"><p class="module-label">Módulo 1</p><h3>Fundamentos da voz</h3><ul><li>Corpo, postura e presença vocal.</li><li>Respiração, apoio e controle do fluxo de ar.</li><li>Laringe, pregas vocais e tipos de início vocal.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 2</p><h3>Emissão, ressonância e registros</h3><ul><li>Emissão e estabilidade vocal.</li><li>Registros vocais e transições suaves.</li><li>Trato vocal, vogais e articulação.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 3</p><h3>Afinação e interpretação</h3><ul><li>Afinação, escuta e percepção vocal.</li><li>Dicção, texto cantado e interpretação.</li><li>Vocalizes, legato, staccato e agilidade.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 4</p><h3>Saúde vocal e estudo</h3><ul><li>Cuidados básicos e prevenção da fadiga vocal.</li><li>Aquecimento, desaquecimento e repouso vocal.</li><li>Rotina de estudo, autoavaliação e acompanhamento.</li></ul></article>
+        </div>
+      </div>
+      <div class="program-panel" role="tabpanel" id="painel-passos" aria-labelledby="tab-passos" tabindex="0" hidden>
+        <h2>Atividades práticas de técnica vocal</h2>
+        <p class="intro">Exercícios progressivos e acompanhamento da evolução vocal.</p>
+        <div class="modules">
+          <article class="module"><p class="module-label">Módulo 1</p><h3>Consistência vocal</h3><ul><li>Descobrir a consistência e firmar o mix.</li><li>Fortalecer a consistência vocal.</li><li>Suavizar a consistência vocal.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 2</p><h3>Voz de peito</h3><ul><li>Descobrir e fortalecer a voz de peito.</li><li>Suavizar a voz de peito.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 3</p><h3>Voz de cabeça</h3><ul><li>Fortalecer a voz de cabeça.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 4</p><h3>Conexão dos registros</h3><ul><li>Descobrir a conexão entre a voz de peito e a voz de cabeça.</li><li>Suavizar a conexão entre os registros.</li><li>Controle semanal e registro dos resultados dos exercícios.</li></ul></article>
+        </div>
+      </div>
+      <div class="program-panel" role="tabpanel" id="painel-coral" aria-labelledby="tab-coral" tabindex="0" hidden>
+        <h2>Prática coral</h2>
+        <p class="intro">Aplicação dos fundamentos vocais ao canto coletivo.</p>
+        <div class="modules">
+          <article class="module"><p class="module-label">Módulo 1</p><h3>Técnica coral e naipes</h3><ul><li>Classificação vocal.</li><li>Técnica coral e trabalho de naipe.</li><li>Aplicação dos vocalizes por naipe.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 2</p><h3>Preparação para o ensaio</h3><ul><li>Boas práticas no ensaio coral.</li><li>Aquecimento vocal aplicado ao canto coral.</li><li>Dicção coral e trabalho com as vogais.</li></ul></article>
+          <article class="module"><p class="module-label">Módulo 3</p><h3>Expressão e prática coletiva</h3><ul><li>Corpo, gesto e movimento vocal.</li><li>Memória, intenção e interpretação.</li><li>Laboratório de prática coral.</li></ul></article>
+        </div>
+      </div>
+      <div class="program-panel" role="tabpanel" id="painel-solfejo" aria-labelledby="tab-solfejo" tabindex="0" hidden>
+        <h2>Solfejo e leitura musical</h2>
+        <p class="intro">Desenvolvimento da percepção auditiva, leitura musical, afinação e precisão rítmica.</p>
+        <div class="modules">
+          <article class="module"><p class="module-label">Aula 1</p><h3>Apresentação do método</h3><ul><li>Introdução à metodologia de estudo.</li><li>Graus I, III e V da escala.</li><li>Reconhecimento auditivo, afinação e prática vocal.</li></ul></article>
+          <article class="module"><p class="module-label">Aula 2</p><h3>Grau VII e solfejo rítmico</h3><ul><li>Estudo do VII grau da escala.</li><li>Introdução ao solfejo rítmico.</li><li>Semínima, colcheia e semicolcheia.</li></ul></article>
+          <article class="module"><p class="module-label">Aula 3</p><h3>Grau II</h3><ul><li>Estudo do II grau da escala.</li><li>Percepção auditiva e leitura melódica.</li><li>Combinações de colcheias e semicolcheias.</li></ul></article>
+          <article class="module"><p class="module-label">Aula 4</p><h3>Grau IV</h3><ul><li>Estudo do IV grau da escala.</li><li>Desenvolvimento da leitura melódica.</li><li>Pausas de colcheia e semicolcheia.</li></ul></article>
+          <article class="module"><p class="module-label">Aula 5</p><h3>Grau VI e estratégias de estudo</h3><ul><li>Estudo do VI grau da escala.</li><li>Introdução à síncope e aplicação prática.</li><li>Consolidação dos conteúdos e estratégias de estudo individual.</li></ul></article>
+        </div>
+      </div>
+    </div>
+  </div>
 <div style="margin-top: 72px; background: radial-gradient(ellipse 60% 90% at 0% 0%, rgba(170,52,78,.75), transparent 60%), linear-gradient(135deg, #3A0B16 0%, #6E1F2E 55%, #3A0B16 100%); color: #FFFFFF; border-radius: 28px; padding: clamp(28px, 5vw, 56px)">
 <p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E8B84F">E depois da formação?</p>
 <h3 style="margin: 0 0 32px; max-width: 640px; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800">O que você leva de volta para a sua paróquia.</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Rotina de aquecimento</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Para aplicar com o seu coro desde o primeiro ensaio.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Repertório trabalhado</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Peças preparadas durante a formação, prontas para a liturgia.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Método de ensaio</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Um caminho claro para ensaiar melhor em menos tempo.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Comunhão e rede</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Amizade com músicos e regentes de outras comunidades.</p></div>
+<div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Rotina de aquecimento</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Para aplicar com o seu coro desde o primeiro ensaio.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Leitura musical e solfejo</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Exercícios de percepção auditiva, afinação e leitura rítmica e melódica.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Método de ensaio</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Um caminho claro para ensaiar melhor em menos tempo.</p></div><div style="flex: 1 1 220px; border-top: 2px solid #E8B84F; padding-top: 16px"><p style="margin: 0 0 6px; font-weight: 700; font-size: 17px">Comunhão e rede</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: rgba(246,235,221,.74)">Amizade com músicos e regentes de outras comunidades.</p></div>
 </div>
 </div>
 </section>
@@ -354,7 +413,7 @@ html.inscricao-aberta{overflow:hidden}
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div class="lift" style="flex: 1 1 190px; background: #FFFFFF; color: #2B1A14; border: 1px solid #EEDCBF; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #7A2335">Dia 1</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Acolhida e fundamentos</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6A4E3E">Credenciamento, Missa de abertura, classificação vocal, respiração e postura.</p></div>
 <div class="lift" style="flex: 1 1 190px; background: #FFFFFF; color: #2B1A14; border: 1px solid #EEDCBF; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #7A2335">Dia 2</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Técnica e unidade vocal</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6A4E3E">Ressonância, afinação em conjunto, ensaios por naipe e leitura musical.</p></div>
-<div class="lift" style="flex: 1 1 190px; background: #FFFFFF; color: #2B1A14; border: 1px solid #EEDCBF; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #7A2335">Dia 3</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Liturgia que se canta</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6A4E3E">Salmodia, repertório litúrgico, regência e ensaio geral.</p></div>
+<div class="lift" style="flex: 1 1 190px; background: #FFFFFF; color: #2B1A14; border: 1px solid #EEDCBF; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #7A2335">Dia 3</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Programação em breve</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6A4E3E">Detalhes das atividades a confirmar.</p></div>
 <div class="lift" style="flex: 1 1 190px; background: #FFFFFF; color: #2B1A14; border: 1px solid #EEDCBF; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #7A2335">Dia 4</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Programação em breve</p></div>
 <div class="lift" style="flex: 1 1 190px; background: #7A2335; color: #FFFFFF; border: 1px solid #7A2335; border-radius: 24px; padding: 28px; box-shadow: 0 10px 30px rgba(74,20,32,.08)"><p style="margin: 0; display: flex; align-items: baseline; gap: 10px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #E8B84F">Dia 5</span></p><p style="margin: 16px 0 8px; font-size: 20px; font-weight: 700">Canto em grupo e entrega dos diplomas</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82)">Prática de canto coletivo, integração dos participantes e entrega dos diplomas de participação.</p></div>
 </div>
@@ -473,7 +532,7 @@ html.inscricao-aberta{overflow:hidden}
 <img src="/forma%C3%A7%C3%A3o2027/assets/imagens/logo-instituto-padre-pio.jpg" alt="Logo do Instituto Padre Pio" style="width: 60px; height: 60px; border-radius: 999px; object-fit: cover; display: block; margin: 0 auto 10px; border: 2px solid #E8B84F; box-shadow: 0 0 24px rgba(232,184,79,.4)">
 <p style="margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E8B84F">Inscrições limitadas</p>
 <h2 style="margin: 0 auto 8px; max-width: 820px; font-size: clamp(26px, 3vw, 38px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 900">Cante com confiança. <span style="color: #E8B84F">Sirva com sua voz.</span></h2>
-<p style="margin: 0 auto 18px; max-width: 760px; font-size: 16px; line-height: 1.55; color: #F6EBDD">5 dias de formação presencial para aprimorar sua técnica vocal, cantar em sintonia com o coro e entender como a música serve a cada momento da Missa.</p>
+<p style="margin: 0 auto 18px; max-width: 760px; font-size: 16px; line-height: 1.55; color: #F6EBDD">5 dias de formação presencial para aprimorar sua técnica vocal, cantar em sintonia com o coro e desenvolver sua percepção auditiva e leitura musical.</p>
 <a class="pulse" href="#inscricao" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #E8B84F; color: #14060A; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-radius: 12px; padding: 0 28px; min-height: 50px">Inscreva-se agora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </section>
 
@@ -805,12 +864,8 @@ class Component extends DCLogic {
   renderVals() {
     const n = this.state.n;
     const pad = (v) => (v < 10 ? '0' + v : String(v));
-    const labels = ['Técnica vocal', 'Vida coral', 'Canto litúrgico', 'Base musical & regência'];
-    const tab = this.state.tab;
     return {
-      tabs: labels.map((label, i) => ({ label, active: tab === i, inactive: tab !== i, pick: () => this.setState({ tab: i }) })),
       d22: pad(Math.min(n, 22)), d23: pad(Math.min(n, 23)), d24: pad(Math.min(n, 24)), d25: pad(Math.min(n, 25)),
-      tab0: tab === 0, tab1: tab === 1, tab2: tab === 2, tab3: tab === 3,
       sent: this.state.sent,
       notSent: !this.state.sent,
       mapaOn: !!this.state.mapa,
@@ -921,6 +976,32 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
 })();
 </script>
 
+<script id="pio-programa-interacao">
+(function(){
+ const tabs=Array.from(document.querySelectorAll('#aprender .program-tab'));
+ function select(tab,focus){
+   for(const t of tabs){
+      const active=t===tab;
+      t.setAttribute('aria-selected',String(active));
+      t.tabIndex=active?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!active;
+   }
+   if(focus)tab.focus();
+ }
+ tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',()=>select(tab,false));
+   tab.addEventListener('keydown',e=>{
+     let next;
+     if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(i+1)%tabs.length;
+     else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(i+tabs.length-1)%tabs.length;
+     else if(e.key==='Home')next=0;
+     else if(e.key==='End')next=tabs.length-1;
+     else return;
+     e.preventDefault();select(tabs[next],true);
+   });
+ });
+})();
+</script>
 </body>
 </html>
 
