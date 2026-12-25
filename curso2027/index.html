@@ -258,7 +258,42 @@ html.inscricao-aberta{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#aprender *{transition:none!important}}
 
 </style>
-<style>.pio-turmas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pio-turmas button{display:grid;gap:9px;text-align:left;padding:22px;border:1px solid #e4d5c0;border-radius:18px;background:#fff;color:#321719;font:inherit;cursor:pointer}.pio-turmas button[aria-pressed=true]{background:#faf0f1;border:2px solid #720014}.pio-turmas small{color:#720014;font-weight:800}.pio-turmas strong{font-size:20px}.pio-turmas span{font-size:14px}.pio-turmas button:focus-visible{outline:3px solid #D9A441}@media(max-width:650px){.pio-turmas{grid-template-columns:1fr}}</style></head>
+<style>.pio-turmas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pio-turmas button{display:grid;gap:9px;text-align:left;padding:22px;border:1px solid #e4d5c0;border-radius:18px;background:#fff;color:#321719;font:inherit;cursor:pointer}.pio-turmas button[aria-pressed=true]{background:#faf0f1;border:2px solid #720014}.pio-turmas small{color:#720014;font-weight:800}.pio-turmas strong{font-size:20px}.pio-turmas span{font-size:14px}.pio-turmas button:focus-visible{outline:3px solid #D9A441}@media(max-width:650px){.pio-turmas{grid-template-columns:1fr}}</style>
+<style id="pio-mobile-final">
+/* Ajuste responsivo: mantém a composição desktop. */
+@media (max-width: 900px) {
+ html, body { max-width:100%; overflow-x:clip; }
+ #app { min-width:0; max-width:100%; }
+ #app section, #app footer, #app header { min-width:0; max-width:100%; }
+ #app section div, #app footer div, #app header div { min-width:0; }
+ #app img, #app video, #app iframe { max-width:100%; }
+ #app section a, #app section button, #app footer a { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+ .inscricao-dialog, .inscricao-dialog *, .inscricao-dialog *::before, .inscricao-dialog *::after { box-sizing:border-box; }
+ .inscricao-dialog { width:min(500px, calc(100% - 24px)); max-width:calc(100% - 24px); min-width:0; margin:auto; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; }
+ .inscricao-form { width:100%; min-width:0; grid-template-columns:minmax(0,1fr); }
+ .inscricao-form > *, .inscricao-form label, .inscricao-metodo > *, .inscricao-total > *, .inscricao-consent span { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+ .inscricao-form > label:not(.inscricao-consent) { grid-template-columns:minmax(0,1fr); }
+ .inscricao-form select, .inscricao-form input:not([type=checkbox]):not([type=hidden]) { display:block; width:100%; min-width:0; max-width:100%; font-size:16px; min-height:48px; }
+ .inscricao-form select { text-overflow:ellipsis; }
+ .inscricao-metodo, .inscricao-total { flex-wrap:wrap; }
+ .inscricao-metodo > strong, .inscricao-total > strong { margin-left:auto; }
+ .inscricao-confirmar { width:100%; max-width:100%; min-height:48px; white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
+ .inscricao-consent input { width:20px; height:20px; }
+ .inscricao-dialog [hidden] { display:none!important; }
+ .inscricao-header h2 { overflow-wrap:anywhere; }
+}
+@media (max-width:600px) {
+ #app section [style*="grid-template-columns"] { grid-template-columns:minmax(0,1fr)!important; }
+ #app section [style*="display: flex"], #app footer [style*="display: flex"] { flex-wrap:wrap; }
+ .inscricao-header { padding:18px 16px 14px; }
+ .inscricao-form { padding:16px; gap:12px; }
+ .inscricao-header h2 { font-size:26px; }
+ .inscricao-form > label:not(.inscricao-consent) { font-size:14px; }
+ .inscricao-consent { font-size:12px; }
+ .inscricao-seguro { font-size:12px; }
+}
+</style>
+</head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">Para ver esta página, ative o JavaScript do navegador.</p></noscript>
@@ -993,6 +1028,6 @@ window.iniciarPagina(Component, window.CONFIG_PAGINA);
  });
 })();
 </script>
-<script>(function(){const buttons=[...document.querySelectorAll('.pio-turmas button')],select=document.querySelector('#inscricao-form select[name=turma]');if(!select)return;function sync(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.turma===select.value)));}buttons.forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.turma;sync();}));select.addEventListener('change',sync);})();</script></body>
+<script>(function(){const buttons=[...document.querySelectorAll('.pio-turmas button')],select=document.querySelector('#inscricao-form select[name=turma]');if(!select)return;function sync(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.turma===select.value)));}buttons.forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.turma;sync();}));select.addEventListener('change',sync);})();</script><script id="pio-mobile-turmas">(function(){const select=document.querySelector('#inscricao-form select[name="turma"]');if(!select)return;const options=Array.from(select.options);const original=options.map(o=>o.textContent);const mq=window.matchMedia('(max-width:600px)');function update(){options.forEach((o,i)=>{o.textContent=mq.matches&&i>0?['','Turma 1 — 25 a 29 de janeiro','Turma 2 — 1 a 5 de fevereiro'][i]:original[i]});}update();if(mq.addEventListener)mq.addEventListener('change',update);else mq.addListener(update);})();</script></body>
 </html>
 
